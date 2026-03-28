@@ -1,0 +1,77 @@
+.reviews {
+  padding: 10vw var(--section-pad);
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.reviews-header {
+  margin-bottom: 4rem;
+  border-bottom: 1px solid rgba(245, 242, 237, 0.2);
+  padding-bottom: 1rem;
+}
+
+.reviews-header .t-micro {
+  color: rgba(245, 242, 237, 0.5);
+}
+
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3rem;
+}
+
+.review-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2.5rem;
+  border-top: 1px solid rgba(245, 242, 237, 0.15);
+  padding-top: 2rem;
+}
+
+.review-quote {
+  font-size: clamp(1.15rem, 1.8vw, 1.5rem);
+  line-height: 1.4;
+  font-style: italic;
+  color: rgba(245, 242, 237, 0.9);
+}
+
+.review-attribution {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.review-name {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--bg);
+}
+
+.review-trip {
+  color: rgba(245, 242, 237, 0.4);
+}
+
+@media (max-width: 1024px) {
+  .reviews-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .reviews {
+    padding: 10vw var(--section-pad);
+  }
+  .reviews-header {
+    margin-bottom: 2.5rem;
+  }
+  .reviews-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+  .review-quote {
+    font-size: 1.15rem;
+  }
+}

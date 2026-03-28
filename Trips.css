@@ -1,0 +1,252 @@
+.trips-section {
+  padding: 8vw var(--section-pad);
+  background: var(--bg);
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 6vw;
+  border-bottom: var(--border-thin);
+  padding-bottom: 1.5rem;
+}
+
+.section-title {
+  font-size: clamp(3rem, 6vw, 6rem);
+  text-transform: none;
+}
+
+.filter-nav {
+  display: flex;
+  gap: 2rem;
+}
+
+.section-view-all {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--fg);
+  border-bottom: 1px solid var(--fg);
+  padding-bottom: 2px;
+  transition: color 0.2s, border-color 0.2s;
+  align-self: flex-end;
+}
+
+.section-view-all:hover {
+  color: var(--accent-terra);
+  border-color: var(--accent-terra);
+}
+
+.filter-btn {
+  background: none;
+  border: none;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(26, 26, 24, 0.5);
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+  color: var(--fg);
+}
+
+.trip-row {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--grid-gap);
+  margin-bottom: 8vw;
+  align-items: start;
+}
+
+.trip-row--spaced {
+  margin-top: 12vw;
+}
+
+.trip-info {
+  grid-column: 1 / 6;
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 100px;
+}
+
+.trip-meta-top {
+  display: flex;
+  justify-content: space-between;
+  border-top: var(--border-dark);
+  border-bottom: var(--border-thin);
+  padding: 0.5rem 0;
+  margin-bottom: 2rem;
+}
+
+.trip-tier {
+  color: var(--accent-terra);
+}
+
+.trip-name {
+  font-size: clamp(2.5rem, 4.5vw, 4.5rem);
+  line-height: 1;
+  margin-bottom: 2rem;
+  word-spacing: -0.05em;
+}
+
+.trip-data-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.data-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.data-val {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--fg);
+}
+
+.trip-visual {
+  grid-column: 6 / 13;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.trip-img-wrap {
+  width: 100%;
+  overflow: hidden;
+}
+
+.trip-img-wrap img {
+  width: 100%;
+  display: block;
+}
+
+.trip-desc {
+  font-size: 1.1rem;
+  line-height: 1.5;
+  font-family: var(--font-display);
+}
+
+.read-more-btn {
+  display: inline-block;
+  margin-top: 2rem;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--fg);
+  border-bottom: 1px solid var(--fg);
+  padding-bottom: 2px;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.read-more-btn:hover {
+  color: var(--accent-terra);
+  border-color: var(--accent-terra);
+}
+
+.trip-img-link {
+  display: block;
+}
+
+.trip-img-link .trip-img-wrap {
+  transition: opacity 0.3s;
+}
+
+.trip-img-link:hover .trip-img-wrap {
+  opacity: 0.88;
+}
+
+.trip-desc-journal {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  color: rgba(26, 26, 24, 0.88);
+}
+
+.itinerary {
+  margin-top: 2rem;
+  border-top: var(--border-thin);
+}
+
+.itinerary-row {
+  display: grid;
+  grid-template-columns: 2fr 10fr;
+  padding: 1rem 0;
+  border-bottom: var(--border-thin);
+  font-size: 0.85rem;
+}
+
+.itin-day {
+  font-family: var(--font-mono);
+  color: var(--accent-brown);
+}
+
+.itin-desc {
+  color: rgba(26, 26, 24, 0.8);
+}
+
+@media (max-width: 1024px) {
+  .trip-row {
+    grid-template-columns: 1fr;
+    gap: 4rem;
+  }
+  .trip-info {
+    position: static;
+    grid-column: 1 / -1;
+  }
+  .trip-visual {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 768px) {
+  .trips-section {
+    padding: 10vw var(--section-pad);
+  }
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 4vw;
+  }
+  .section-title {
+    font-size: clamp(2.2rem, 8vw, 4rem);
+  }
+  .trip-row {
+    margin-bottom: 6vw;
+  }
+  .trip-row--spaced {
+    margin-top: 8vw;
+  }
+  .trip-name {
+    font-size: clamp(1.8rem, 6vw, 3rem);
+    margin-bottom: 1.5rem;
+  }
+  .trip-data-grid {
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .data-val {
+    font-size: 1.2rem;
+  }
+  .trip-desc {
+    font-size: 0.95rem;
+  }
+  .itinerary-row {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+}

@@ -1,0 +1,136 @@
+.journals-list-page {
+  background: var(--bg);
+  min-height: 100vh;
+}
+
+.journals-list-header {
+  padding: 10rem var(--section-pad) 4rem;
+  border-bottom: var(--border-thin);
+}
+
+.jl-back {
+  display: inline-block;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(26,26,24,0.5);
+  margin-bottom: 2rem;
+  transition: color 0.2s;
+}
+
+.jl-back:hover { color: var(--fg); }
+
+.jl-title {
+  font-size: clamp(4rem, 8vw, 8rem);
+  line-height: 0.9;
+  margin-bottom: 1.5rem;
+}
+
+.jl-subtitle {
+  max-width: 550px;
+  margin-bottom: 3rem;
+}
+
+.jl-filter-nav {
+  display: flex;
+  gap: 2rem;
+}
+
+/* Card grid */
+.journals-list-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--grid-gap);
+  padding-top: 6vw;
+  padding-bottom: 8vw;
+}
+
+.jl-card {
+  display: flex;
+  flex-direction: column;
+  transition: opacity 0.3s;
+}
+
+.jl-card:hover {
+  opacity: 0.88;
+}
+
+.jl-card-img {
+  position: relative;
+  aspect-ratio: 4/3;
+  overflow: hidden;
+  background: #e5e0d8;
+}
+
+.jl-card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.jl-card:hover .jl-card-img img {
+  transform: scale(1.03);
+}
+
+.jl-card-overlay {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+}
+
+.jl-card-tier {
+  background: var(--bg);
+  padding: 0.3rem 0.75rem;
+  color: var(--accent-terra);
+}
+
+.jl-card-info {
+  padding: 1.5rem 0;
+  border-bottom: var(--border-thin);
+}
+
+.jl-card-ref {
+  color: rgba(26,26,24,0.5);
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.jl-card-name {
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  line-height: 1;
+  margin-bottom: 0.75rem;
+  font-weight: 400;
+}
+
+.jl-card-meta {
+  display: flex;
+  gap: 2rem;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(26,26,24,0.5);
+}
+
+@media (max-width: 768px) {
+  .journals-list-header {
+    padding: 6rem var(--section-pad) 2.5rem;
+  }
+  .jl-title {
+    font-size: clamp(2.5rem, 10vw, 5rem);
+  }
+  .jl-subtitle {
+    margin-bottom: 2rem;
+  }
+  .jl-filter-nav {
+    gap: 1.25rem;
+    flex-wrap: wrap;
+  }
+  .journals-list-grid {
+    grid-template-columns: 1fr;
+    padding-top: 4vw;
+  }
+  .jl-card-name {
+    font-size: clamp(1.3rem, 5vw, 2rem);
+  }
+}
